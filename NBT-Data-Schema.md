@@ -55,6 +55,14 @@ Tag Name | Tag Type | Default Value | Description
 `Ambient`|`TAG_String`[<sup>[1]</sup>](#fn1)|`simplemuseum:misc/silence`|This sound effect will play at random intervals. Just like how vanilla mobs passively make noises.
 `Category`|`TAG_String`[<sup>[5]</sup>](#fn5)|`neutral`|Determines the category for all of the puppet's sounds to play under. Used in the vanilla sound settings to control the volume of different categories.
 
+## `BehaviorManager` Compound Data
+The following tags can be found under `{simplemuseum:{BehaviorManager:{...}}}`
+Tag Name | Tag Type | Default Value | Description
+---------|----------|---------------|------------
+`PhysicalSize`|`TAG_List`[<sup>[6]</sup>](#fn6)|`[0.5625f, 2.03125f]`|Determines the physical width and height of the puppet. Used for the collision box and other gameplay logic; doesn't affect its appearance.
+
+**Important Note: The `CustomName` tag can be controlled by the behavior manager, but it's stored using vanilla logic! Use the vanilla tag to configure it as normal.**
+
 ---
 
 ### Footnotes
@@ -67,3 +75,5 @@ Tag Name | Tag Type | Default Value | Description
 <a name="fn4">[<sup>[4]</sup>](#fn4)</a> This is a byte-based boolean value. `0b = false` and `1b = true`. All other values will be interpreted as `true` and will be re-saved as `1b`. 
 
 <a name="uhh">[<sup>[5]</sup>](#fn5)</a> This is a named `SoundCategory` enum. Valid values are: `master`, `music`, `record`, `weather`, `block`, `hostile`, `neutral`, `player`, `ambient`, and `voice`. All values are case-sensitive. Invalid values will be ignored, and the tag will remain unchanged.
+
+<a name="uhh">[<sup>[6]</sup>](#fn6)</a> This is an `EntitySize` object serialized as a list of `float`s. All values in the list must be of type `TAG_Float`, and only the first two values in the list will be read.
